@@ -16,6 +16,8 @@ env:
 
 jobs:
   binaries:
+    # goreleaser also publishes the homebrew tap, which needs upstream secrets.
+    if: github.repository == 'rajsinghtech/tsflow'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -83,6 +85,8 @@ jobs:
           provenance: false
 
   sync-k8s-image:
+    # Pins upstream's own k8s manifest, so forks skip it.
+    if: github.repository == 'rajsinghtech/tsflow'
     runs-on: ubuntu-latest
     needs: docker
     steps:
